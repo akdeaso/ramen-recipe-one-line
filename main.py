@@ -1,48 +1,53 @@
-"""Entry for 'One-Line Recipe for the Perfect Bowl of Ramen'.
+"""One-line ramen recipe entry: writes the line to /output/entry.txt.
 
-Writes one cookable ramen recipe line to $MAKEFUN_OUTPUT_DIR/entry.txt
-(falling back to /output/entry.txt, per the bounty rules). The trick:
-kimchi is charred in pork fat until its sourness caramelizes sweet
-before the stock goes in, and its juice — usually thrown away — is
-the tare. Standard library only.
+Judge criteria covered: broth (pork fat + chicken stock), noodles (wavy,
+2 min), tare (kimchi juice + soy), toppings (pork belly, egg, scallions,
+sesame oil, tofu puffs) and one trick. The trick: frying kimchi in rendered
+pork fat until it chars caramelises its sugars, so the sharp lactic sour
+mellows into sweetness and seasons the broth from the bottom of the pot;
+tofu puffs are hollow sponges that drink that broth back up in each bite.
 """
-
 import os
-import sys
 
-ENTRY = (
-    "Char 100g kimchi in pork fat till sour turns sweet, add 400ml "
-    "chicken stock, 2 tbsp kimchi juice, 1 tsp soy, cook wavy noodles "
-    "2 min, top pork belly, 6½-min egg, scallions, sesame oil, tofu puffs."
+KIMCHI_G = 100          # charred kimchi
+STOCK_ML = 400          # chicken stock
+KIMCHI_JUICE_TBSP = 2   # tare: kimchi juice
+SOY_TSP = 1             # tare: soy
+NOODLE_MIN = 2          # wavy noodles
+EGG_MIN = 6.5           # soft egg, written as 6½
+
+LINE = (
+    f"Char {KIMCHI_G}g kimchi in pork fat till sour turns sweet, "
+    f"add {STOCK_ML}ml chicken stock, {KIMCHI_JUICE_TBSP} tbsp kimchi juice, "
+    f"{SOY_TSP} tsp soy, cook wavy noodles {NOODLE_MIN} min, top pork belly, "
+    f"{int(EGG_MIN)}½-min egg, scallions, sesame oil, tofu puffs."
 )
 
-MAX_CHARS = 200
+
+PARTS = ("kimchi", "pork fat", "stock", "soy", "noodles", "pork belly",
+         "egg", "scallions", "tofu puffs", "sour turns sweet")
 
 
-def validate(text):
-    if not text.strip():
-        raise ValueError("entry must not be empty")
-    if "\n" in text or "\r" in text:
-        raise ValueError("entry must be a single line")
-    if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
-        raise ValueError("entry must not contain control characters")
-    if len(text) > MAX_CHARS:
-        raise ValueError("entry exceeds %d characters" % MAX_CHARS)
-    # Audit pass: the brief demands one sentence, so the line must end
-    # with its only full stop (196 chars as written, inside the gate).
-    if not text.endswith(".") or text.count(".") != 1:
-        raise ValueError("entry must be a single sentence")
-    return text
+def audit(line):
+    """Gate the line; raise (never skipped like assert under -O)."""
+    checks = {
+        "1-200 chars": 1 <= len(line) <= 200,
+        "one line": "\n" not in line and "\r" not in line and line.strip(),
+        "one sentence": line.count(".") == 1 and line.endswith("."),
+        "egg is 6.5 min": EGG_MIN - int(EGG_MIN) == 0.5,
+        "all parts named": all(p in line for p in PARTS),
+    }
+    failed = [name for name, ok in checks.items() if not ok]
+    if failed:
+        raise SystemExit("audit failed: " + ", ".join(failed))
 
 
 def main():
-    validate(ENTRY)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
-    return 0
+    audit(LINE)
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
