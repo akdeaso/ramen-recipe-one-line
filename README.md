@@ -1,8 +1,8 @@
 # Kimchi-Char Pork Ramen: Sour Turns Sweet, Tofu Puffs Drink the Broth
 
-![make.fun](https://make.fun/badge/u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636.svg)
-![rank](https://make.fun/badge/u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636/akdeaso/ramen-recipe-one-line/rank.svg)
-![reward](https://make.fun/badge/u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636/akdeaso/ramen-recipe-one-line/reward.svg)
+[![make.fun](https://make.fun/badge/u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636.svg)](https://make.fun/bounty/u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636)
+[![rank](https://make.fun/badge/u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636/akdeaso/ramen-recipe-one-line/rank.svg)](https://make.fun/bounty/u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636)
+[![reward](https://make.fun/badge/u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636/akdeaso/ramen-recipe-one-line/reward.svg)](https://make.fun/bounty/u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636)
 
 A complete ramen recipe in one 196-character sentence: broth, wavy noodles,
 kimchi-juice-and-soy tare, toppings and a single trick. The trick is to char
@@ -22,4 +22,4 @@ python3 main.py   # writes /output/entry.txt (UTF-8, one line)
 the line (1-200 characters, one line, one sentence, every component named)
 before writing it.
 
-Bounty: https://make.fun/bounty/u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636
+Bounty: [One-Line Recipe for the Perfect Bowl of Ramen](https://make.fun/bounty/u-zbgdsb-one-line-recipe-for-the-perfect-bowl-of-ramen-1a64c636)
